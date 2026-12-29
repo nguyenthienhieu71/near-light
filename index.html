@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Gần Ánh Sáng</title>
+<title>Near Light</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Bay gần tốc độ ánh sáng qua 25.791 ngôi sao có thật và xem bầu trời bị bẻ cong, đổi màu, dồn về phía trước.">
+<meta name="description" content="Fly past 25,791 real stars at close to the speed of light, and watch the sky bend, change colour and crowd in ahead of you.">
 <meta name="theme-color" content="#04040a">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gần Ánh Sáng">
-<meta property="og:description" content="Bay gần tốc độ ánh sáng qua 25.791 ngôi sao có thật.">
+<meta property="og:title" content="Near Light">
+<meta property="og:description" content="Fly past 25,791 real stars at close to the speed of light.">
 <meta property="og:image" content="https://nguyenthienhieu71.github.io/gan-anh-sang/og.jpg">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="preload" href="./fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +17,7 @@
 <script type="module" src="/src/main.ts"></script>
 </head>
 <body class="intro">
-<canvas id="sky" tabindex="0" data-ta="sky.aria" aria-label="Bầu trời nhìn từ tàu. Kéo để nhìn quanh, phím mũi tên cũng được."></canvas>
+<canvas id="sky" tabindex="0" data-ta="sky.aria" aria-label="The sky from the ship. Drag to look around, or use the arrow keys."></canvas>
 <canvas id="tags" aria-hidden="true"></canvas>
 
 <header>
@@ -28,46 +28,46 @@
 
 <main>
   <section id="intro" aria-labelledby="title">
-    <h1 id="title" lang="vi"><span>Gần</span> <span>Ánh Sáng</span></h1>
-    <p data-t="intro">Đây là bầu trời thật, với 25.791 ngôi sao đúng chỗ của chúng. Khi bạn bay gần tốc độ ánh sáng, nó sẽ không còn giống bầu trời nữa.</p>
+    <h1 id="title"><span>Near</span> <span>Light</span></h1>
+    <p data-t="intro">This is the real sky, with 25,791 stars where they belong. Fly close to the speed of light and it stops looking like a sky.</p>
     <p class="cta">
-      <button class="btn" id="go-trip" type="button" data-t="intro.trip">Bay tới Betelgeuse</button>
-      <button class="btn ghost" id="go-free" type="button" data-t="intro.free">Tự cầm lái</button>
+      <button class="btn" id="go-trip" type="button" data-t="intro.trip">Fly to Betelgeuse</button>
+      <button class="btn ghost" id="go-free" type="button" data-t="intro.free">Take the controls</button>
     </p>
   </section>
 
   <p id="say" role="status"></p>
 
-  <section id="deck" aria-label="Bảng điều khiển" data-ta="deck">
+  <section id="deck" aria-label="Controls" data-ta="deck">
     <div class="speed">
       <output id="v">0</output>
-      <span data-t="v">tốc độ ánh sáng</span>
+      <span data-t="v">the speed of light</span>
       <small id="ruler"></small>
     </div>
 
     <div class="helm">
-      <div class="modes" role="group" data-ta="modes" aria-label="Chế độ">
-        <button type="button" data-mode="trip" data-t="mode.trip">Hành trình</button>
-        <button type="button" data-mode="free" data-t="mode.free">Tự lái</button>
-        <button type="button" id="turn" data-t="look.back">Nhìn về sau</button>
+      <div class="modes" role="group" data-ta="modes" aria-label="Mode">
+        <button type="button" data-mode="trip" data-t="mode.trip">Journey</button>
+        <button type="button" data-mode="free" data-t="mode.free">Free flight</button>
+        <button type="button" id="turn" data-t="look.back">Look back</button>
       </div>
-      <label class="where"><span data-t="where">Hướng tới</span> <select id="where"></select></label>
+      <label class="where"><span data-t="where">Heading for</span> <select id="where"></select></label>
       <div class="run">
-        <button id="play" type="button" aria-label="Tạm dừng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
-        <input id="slide" type="range" min="0" max="1000" value="0" aria-label="Chặng đường">
+        <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+        <input id="slide" type="range" min="0" max="1000" value="0" aria-label="Journey">
       </div>
-      <div class="fx" role="group" data-ta="fx" aria-label="Bật tắt từng hiệu ứng">
-        <button type="button" data-fx="0" aria-pressed="true" data-t="fx.0">Quang sai</button>
-        <button type="button" data-fx="1" aria-pressed="true" data-t="fx.1">Đổi màu</button>
-        <button type="button" data-fx="2" aria-pressed="true" data-t="fx.2">Độ sáng</button>
-        <button type="button" id="lines" aria-pressed="true" data-t="fx.lines">Chòm sao</button>
+      <div class="fx" role="group" data-ta="fx" aria-label="Switch each effect on or off">
+        <button type="button" data-fx="0" aria-pressed="true" data-t="fx.0">Aberration</button>
+        <button type="button" data-fx="1" aria-pressed="true" data-t="fx.1">Colour</button>
+        <button type="button" data-fx="2" aria-pressed="true" data-t="fx.2">Brightness</button>
+        <button type="button" id="lines" aria-pressed="true" data-t="fx.lines">Constellations</button>
       </div>
     </div>
 
     <dl class="clocks">
-      <div><dt data-t="clock.ship">Trên tàu</dt><dd id="ship">0</dd></div>
-      <div><dt data-t="clock.earth">Trái Đất</dt><dd id="earth">0</dd></div>
-      <div><dt data-t="clock.far">Đã đi</dt><dd id="far">0</dd></div>
+      <div><dt data-t="clock.ship">On board</dt><dd id="ship">0</dd></div>
+      <div><dt data-t="clock.earth">On Earth</dt><dd id="earth">0</dd></div>
+      <div><dt data-t="clock.far">Travelled</dt><dd id="far">0</dd></div>
     </dl>
   </section>
 
@@ -75,11 +75,11 @@
     <h2 id="end-h"></h2>
     <p id="end-p"></p>
     <p class="cta">
-      <button class="btn" id="home" type="button" data-t="end.home">Quay lại nhìn Mặt Trời</button>
-      <button class="btn ghost" id="again" type="button" data-t="end.again">Đi nơi khác</button>
+      <button class="btn" id="home" type="button" data-t="end.home">Look back at the Sun</button>
+      <button class="btn ghost" id="again" type="button" data-t="end.again">Go somewhere else</button>
     </p>
   </section>
 </main>
-<noscript><p class="fail">Trang này cần JavaScript và WebGL 2.</p></noscript>
+<noscript><p class="fail">This page needs JavaScript and WebGL 2.</p></noscript>
 </body>
 </html>

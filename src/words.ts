@@ -48,9 +48,11 @@ const en: Record<keyof typeof vi, string> = {
   'end.home': 'Look back at the Sun', 'end.again': 'Go somewhere else', fail: 'WebGL 2 is not available in this browser, so the sky cannot be drawn. Please try a recent Chrome, Edge, Firefox or Safari.',
 };
 export type Key = keyof typeof vi;
-let lang: Lang = 'vi';
-try { const l = localStorage.getItem('lang'); lang = l === 'en' || l === 'vi' ? l : /^vi/i.test(navigator.language) ? 'vi' : 'en'; } catch { /* storage can be blocked */ }
+let lang: Lang = 'en';
+try { const l = localStorage.getItem('lang'); if (l === 'vi') lang = l; } catch { /* storage can be blocked */ }
 export const current = () => lang;
+/** the big title, in its two colours */
+export const heading = () => (lang === 'vi' ? ['Gần', 'Ánh Sáng'] : ['Near', 'Light']);
 export function setLang(l: Lang) { lang = l; try { localStorage.setItem('lang', l); } catch { /* fine */ } }
 export const t = (k: Key, vars: Record<string, string> = {}) => (lang === 'vi' ? vi : en)[k].replace(/\{(\w+)\}/g, (_, n: string) => vars[n] ?? '');
 export const num = (v: number, digits = 0) => v.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -64,6 +66,7 @@ export function percent(shortfall: number) {
 export function paint() {
   document.documentElement.lang = lang;
   document.title = t('title');
+  { const [a, b] = heading(), h = document.querySelectorAll('#title span'); h[0].textContent = a; h[1].textContent = b; }
   document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); });
   document.querySelectorAll<HTMLElement>('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta as Key)));
 }

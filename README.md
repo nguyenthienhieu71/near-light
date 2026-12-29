@@ -1,54 +1,53 @@
-# Gần Ánh Sáng
+# Near Light
 
-Bay xuyên qua bầu trời thật với tốc độ sát ánh sáng, và xem thuyết tương đối hẹp làm gì với những vì sao.
+Fly through the real sky at close to the speed of light, and see what special relativity does to the stars.
 
-**[Mở trên trình duyệt](https://nguyenthienhieu71.github.io/gan-anh-sang/)** · Tiếng Việt và English
+**[Open in your browser](https://nguyenthienhieu71.github.io/gan-anh-sang/)** · English and Vietnamese
 
-![Bầu trời ở 92,5% tốc độ ánh sáng, các chòm sao dồn về phía trước](docs/2.jpg)
+![The sky at 92.5% of the speed of light, with the constellations crowding ahead](docs/2.jpg)
 
-## Bạn thấy gì
+## What you see
 
-- **Sao dồn về phía trước.** Đó là quang sai: bay càng nhanh, bầu trời càng co lại quanh hướng bay.
-- **Sao đổi màu.** Phía trước xanh dần, phía sau đỏ rồi tắt. Ở tốc độ rất cao, bức xạ nền vũ trụ hiện ra thành một đốm sáng ngay trước mũi tàu.
-- **Hai chiếc đồng hồ.** Bay tới Betelgeuse mất vài năm trên tàu, còn ở Trái Đất đã trôi qua mấy trăm năm.
-- Bật tắt từng hiệu ứng để biết cái nào gây ra cái gì, hoặc chuyển sang **Tự lái** và kéo tới 99,99…%.
+- **The stars crowd ahead.** This is aberration: the faster you fly, the more the sky shrinks towards your direction of travel.
+- **The stars change colour.** Bluer ahead, redder behind, then dark. At very high speed the cosmic microwave background appears as a glowing spot right in front of the ship.
+- **Two clocks.** A trip to Betelgeuse takes a few years on board, while centuries pass on Earth.
+- Switch each effect on or off to learn which one does what, or choose **Free flight** and drag up to 99.99…%.
 
-| 35,8% | 99,88% |
+| 35.8% | 99.88% |
 |---|---|
 | ![](docs/1.jpg) | ![](docs/3.jpg) |
 
-## Tính thế nào
+## How it is calculated
 
-25.791 ngôi sao nằm đúng vị trí trong không gian ba chiều, vẽ bằng WebGL 2. Mỗi khung hình, card đồ họa tính lại hướng, màu và độ sáng của từng ngôi sao. Tàu tăng tốc đều 1 g nửa đường đầu, quay đầu, rồi hãm 1 g nửa đường sau.
+25,791 stars sit at their true positions in three dimensions, drawn with WebGL 2. Every frame, the graphics card works out the direction, colour and brightness of each one again. The ship speeds up at a steady 1 g for the first half of the trip, turns around, and brakes at 1 g for the second half.
 
-| Tệp | Việc |
+| File | What it does |
 |---|---|
-| `src/relativity.ts` | Công thức: đồng hồ, quãng đường, quang sai, Doppler |
-| `src/relativity.test.ts` | Đối chiếu với kết quả đã biết |
-| `src/shaders.ts`, `src/sky.ts` | Cùng công thức đó cho từng ngôi sao trên card đồ họa |
-| `tools/build-stars.mjs` | Nén danh mục sao thành `public/stars.bin`, 16 byte mỗi sao |
+| `src/relativity.ts` | Formulas: clocks, distance, aberration, Doppler |
+| `src/relativity.test.ts` | Checks them against known results |
+| `src/shaders.ts`, `src/sky.ts` | The same formulas for every star on the graphics card |
+| `tools/build-stars.mjs` | Packs the star catalogue into `public/stars.bin`, 16 bytes per star |
 
-## Chỗ nào chưa thật
+## What is not real
 
-- Dải Ngân Hà mờ phía sau là hình tôi dựng bằng công thức, không phải ảnh chụp.
-- Độ sáng được nén lại như mắt đang thích nghi, và màu sao đậm hơn mắt thường thấy một chút. Nếu không thì màn hình chỉ có trắng xóa hoặc đen kịt.
-- 851 ngôi sao không có số đo khoảng cách đáng tin được đặt ở 1.000 parsec.
+- The faint Milky Way in the background is built from a formula. It is not a photo.
+- Brightness is compressed, as if your eyes were adapting, and star colours are a little stronger than you would see. Otherwise the screen would be all white or all black.
+- 851 stars with no reliable distance are placed at 1,000 parsecs.
 
-## Chạy trên máy
+## Run it locally
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:5173
+npm run dev      # opens at http://localhost:5173
 npm test
-npm run build    # ra thư mục dist, chỉ gồm tệp tĩnh
+npm run build    # writes static files to dist
 ```
 
-Cần Node 22.18 trở lên. Mỗi lần đẩy lên `main`, GitHub Actions chạy test, build rồi đưa lên GitHub Pages.
+You need Node 22.18 or newer. Every push to `main` runs the tests on GitHub Actions, builds, and deploys to GitHub Pages.
 
-## Dữ liệu
+## Data
 
-- [HYG Database](https://github.com/astronexus/HYG-Database) v4.1, giấy phép CC BY-SA 4.0. `public/stars.bin` được làm từ đây nên cũng theo giấy phép này.
-- Đường nối chòm sao từ [d3-celestial](https://github.com/ofrohn/d3-celestial), giấy phép BSD 3-Clause.
-- Phông chữ Anybody và Be Vietnam Pro theo giấy phép SIL Open Font License.
+- [HYG Database](https://github.com/astronexus/HYG-Database) v4.1, CC BY-SA 4.0. `public/stars.bin` is made from it, so it is under the same licence.
+- Constellation lines from [d3-celestial](https://github.com/ofrohn/d3-celestial), BSD 3-Clause.
 
-Mã nguồn theo giấy phép [MIT](LICENSE).
+Fonts: Anybody and Be Vietnam Pro, under the SIL Open Font License. Code: [MIT](LICENSE).

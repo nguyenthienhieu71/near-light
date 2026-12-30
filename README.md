@@ -2,7 +2,7 @@
 
 Fly through the real sky at close to the speed of light, and see what special relativity does to the stars.
 
-**[Open in your browser](https://nguyenthienhieu71.github.io/gan-anh-sang/)** · English and Vietnamese
+**[Open in your browser](https://nguyenthienhieu71.github.io/near-light/)** · English and Vietnamese
 
 ![The sky at 92.5% of the speed of light, with the constellations crowding ahead](docs/2.jpg)
 
